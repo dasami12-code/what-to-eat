@@ -127,8 +127,8 @@ button{cursor:pointer}
 .tip{margin-top:16px;padding:14px 16px;background:#f5f7ee;border-radius:14px;color:#4a5e44;font-size:13.5px;line-height:1.65}
 .foot{text-align:center;color:#9a918b;font-size:12.5px;margin-top:20px}
 .history{margin-top:16px;color:var(--muted);font-size:13px;text-align:center;font-weight:600}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#292521;color:white;padding:11px 18px;border-radius:99px;font-size:13px;display:none;z-index:99}
-.delivery-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#292521;color:white;padding:11px 18px;border-radius:99px;font-size:13px;display:none;z-index:99} 
+ .delivery-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .deliv-btn{border:1px solid var(--line);border-radius:10px;padding:8px 13px;font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:5px}
 .deliv-btn.baemin{background:#e6faf8;color:#0f8c82;border-color:#bcebe6}
 .deliv-btn.coupang{background:#eef6ff;color:#1b64da;border-color:#c6dfff}
@@ -159,7 +159,7 @@ button{cursor:pointer}
   background:#03c75a;
   color:#ffffff;
   border:1px solid #02ad4e;
-}
+} 
 @media(max-width:680px){
   .wrap{padding:18px 14px 40px}
   .controls,.subgrid{grid-template-columns:1fr}
@@ -504,7 +504,7 @@ LA갈비구이|710|핏물 뺀 LA갈비를 배즙과 간장 양념에 재워 노�
 옥수수수프|330|스위트콘과 우유를 갈아 버터와 함께 부드럽고 달큰하게 끓여요.|캔옥수수 1컵, 우유 300ml, 버터 1큰술, 소금·후추|바나나|아침 간식|흐림 눈|가을 겨울
 브로콜리치즈수프|350|데친 브로콜리를 우유와 체다치즈에 넣어 고소하고 따뜻하게 끓여요.|브로콜리 150g, 우유 300ml, 체다치즈 2장, 양파 1/4개|사과|아침|눈 비 흐림|겨울
 전복내장죽|460|전복 내장을 참기름에 볶아 고소하고 깊은 풍미로 끓여낸 보양죽이에요.|전복 2마리, 쌀 100g, 참기름 1큰술, 물 800ml|배|아침 점심|비 흐림|가을 겨울
-소고기야채죽|420|다진 소고기와 당근, 애호박을 볶아 불린 쌀과 함께 부드럽게 끓여요.|다진 소고기 100g, 쌀 100g, 당근·애호박 각 1/4개, 물 800ml|사과|아침 점심|비 눈 흐림|봄 가을 겨울
+소고기야채죽|420|다진 소고기와 당근, 애호박을 볶아 불린 쌀과 함께 부드럽게 끓여요.|다진 소고기 100g, 쌀 100g, 당근·애호박 각 1/4개, 물 800ml|사과|아침 점심|비 흐림 눈|봄 가을 겨울
 단호박죽|380|삶아 으깬 단호박에 찹쌀풀과 새알심을 넣어 달큰하게 끓여요.|단호박 400g, 찹쌀가루 3큰술, 찹쌀새알심, 소금·설탕|수정과|아침 간식|비 눈 흐림|가을 겨울
 동지팥죽|430|푹 삶아 으깬 팥물에 찹쌀 새알심을 넣고 동치미와 곁들여요.|팥 150g, 찹쌀새알심 15개, 쌀 50g, 소금|귤|점심 간식|눈 흐림|겨울
 흑임자죽|390|고소한 검은깨와 불린 쌀을 곱게 갈아 뭉근하게 끓여내요.|검은깨 50g, 불린 쌀 100g, 물 700ml, 소금·꿀|배|아침 간식|눈 흐림|가을 겨울
@@ -865,6 +865,7 @@ function renderFoodSVG(dish, uid) {
       <path d="M18 74 Q18 124 80 124 Q142 124 142 74 Z" fill="#464d54" stroke="#2a2f33" stroke-width="2"/>
       <ellipse cx="80" cy="74" rx="62" ry="22" fill="#596169" stroke="#2a2f33" stroke-width="2"/>
       <ellipse cx="80" cy="75" rx="54" ry="17" fill="#d43d26"/>
+      <!-- 스팸·소시지·라면사리·체다치즈 -->
       <rect x="38" y="66" width="18" height="12" rx="3" fill="#f08080" stroke="#ba4a4a" stroke-width="1.3" transform="rotate(-12 47 72)"/>
       <ellipse cx="106" cy="70" rx="11" ry="6" fill="#d9534f" stroke="#9e2a26" stroke-width="1.3" transform="rotate(15 106 70)"/>
       <path d="M54 78 Q64 68 74 78 T94 78 T112 76" stroke="#ffe17d" stroke-width="4" fill="none" stroke-linecap="round"/>
@@ -876,6 +877,7 @@ function renderFoodSVG(dish, uid) {
       <path d="M22 76 Q22 128 80 128 Q138 128 138 76 Z" fill="#3a332e"/>
       <ellipse cx="80" cy="76" rx="58" ry="22" fill="#2b2521"/>
       <ellipse cx="80" cy="77" rx="50" ry="17" fill="#f3ead4"/>
+      <!-- 통닭 모양 + 대추 + 인삼 + 대파 -->
       <ellipse cx="80" cy="74" rx="28" ry="15" fill="#f0d5a8" stroke="#c49d68" stroke-width="2"/>
       <ellipse cx="104" cy="68" rx="10" ry="6" fill="#e8c792" stroke="#c49d68" stroke-width="1.5" transform="rotate(-25 104 68)"/>
       <ellipse cx="64" cy="72" rx="6" ry="4" fill="#9e2a22"/>
@@ -886,6 +888,7 @@ function renderFoodSVG(dish, uid) {
       <path d="M24 74 Q24 126 80 126 Q136 126 136 74 Z" fill="#ffffff" stroke="#d4c7ba" stroke-width="2"/>
       <ellipse cx="80" cy="74" rx="56" ry="20" fill="#faf5ef" stroke="#d4c7ba" stroke-width="2"/>
       <ellipse cx="80" cy="75" rx="49" ry="15" fill="#f2ead8"/>
+      <!-- 타원형 떡국떡 + 노란 지단 + 김가루 -->
       <ellipse cx="58" cy="76" rx="13" ry="7" fill="#ffffff" stroke="#e2d8c8" stroke-width="1.5" transform="rotate(-15 58 76)"/>
       <ellipse cx="82" cy="78" rx="13" ry="7" fill="#ffffff" stroke="#e2d8c8" stroke-width="1.5" transform="rotate(10 82 78)"/>
       <ellipse cx="102" cy="73" rx="12" ry="6.5" fill="#ffffff" stroke="#e2d8c8" stroke-width="1.5" transform="rotate(-8 102 73)"/>
@@ -894,6 +897,7 @@ function renderFoodSVG(dish, uid) {
       <circle cx="64" cy="70" r="3" fill="#4f9b4c"/>`;
   } else if (st === 'bungeoppang') {
     body = `<ellipse cx="80" cy="120" rx="56" ry="11" fill="#00000014"/>
+      <!-- 붕어빵 실루엣 -->
       <path d="M24 84 Q48 44 102 58 L136 46 L124 80 L136 112 L102 100 Q48 114 24 84 Z" fill="#d99338" stroke="#995c14" stroke-width="2.5"/>
       <path d="M46 72 Q62 60 78 72 M56 84 Q72 72 88 84 M48 94 Q64 84 80 94" stroke="#a86819" stroke-width="2.2" fill="none" stroke-linecap="round"/>
       <circle cx="42" cy="76" r="3.5" fill="#6b3e0d"/>
@@ -904,6 +908,7 @@ function renderFoodSVG(dish, uid) {
       <circle cx="80" cy="78" r="36" fill="#e8ae54"/>
       <ellipse cx="68" cy="68" rx="14" ry="8" fill="#c77e22" opacity="0.55" transform="rotate(-18 68 68)"/>
       <ellipse cx="94" cy="86" rx="12" ry="7" fill="#c77e22" opacity="0.55" transform="rotate(15 94 86)"/>
+      <!-- 흘러내리는 흑설탕 꿀 시럽 -->
       <path d="M72 78 Q80 94 88 78 Q84 106 80 110 Q76 106 72 78 Z" fill="#6e3614"/>`;
   } else if (st === 'hoppang') {
     body = `${steam}
@@ -914,6 +919,7 @@ function renderFoodSVG(dish, uid) {
   } else if (st === 'sweet_potato') {
     body = `${steam}
       <ellipse cx="80" cy="122" rx="54" ry="11" fill="#00000014"/>
+      <!-- 반 갈라진 노란 군고구마 -->
       <ellipse cx="64" cy="82" rx="34" ry="20" fill="#8c324a" stroke="#5e1b2d" stroke-width="2" transform="rotate(-18 64 82)"/>
       <ellipse cx="98" cy="88" rx="30" ry="19" fill="#8c324a" stroke="#5e1b2d" stroke-width="2" transform="rotate(14 98 88)"/>
       <ellipse cx="86" cy="86" rx="18" ry="14" fill="#f7c838" stroke="#d99e16" stroke-width="1.5"/>`;
@@ -973,6 +979,7 @@ function renderFoodSVG(dish, uid) {
   } else if (st === 'bossam') {
     body = `<ellipse cx="80" cy="124" rx="58" ry="12" fill="#00000014"/>
       <ellipse cx="80" cy="86" rx="62" ry="36" fill="#ffffff" stroke="#ded1c4" stroke-width="2.5"/>
+      <!-- 얇게 썬 수육/족발 + 보쌈김치 + 배추 -->
       <rect x="36" y="64" width="44" height="12" rx="5" fill="#e6c8a8" stroke="#a67c52" stroke-width="1.8"/>
       <rect x="38" y="78" width="46" height="12" rx="5" fill="#e6c8a8" stroke="#a67c52" stroke-width="1.8"/>
       <rect x="36" y="92" width="44" height="12" rx="5" fill="#e6c8a8" stroke="#a67c52" stroke-width="1.8"/>
@@ -984,6 +991,7 @@ function renderFoodSVG(dish, uid) {
       <ellipse cx="80" cy="122" rx="54" ry="12" fill="#00000016"/>
       <circle cx="80" cy="84" r="48" fill="#3a332e" stroke="#1f1b18" stroke-width="2.5"/>
       <circle cx="80" cy="84" r="40" fill="#f0c869"/>
+      <!-- 탱글한 새우 3마리 + 편마늘 + 방울토마토 -->
       <path d="M56 76 C50 60 72 56 76 68 C78 76 66 82 62 76" fill="#ff7a52" stroke="#c93e1d" stroke-width="2"/>
       <path d="M88 72 C94 58 112 64 106 78 C102 86 90 84 88 76" fill="#ff7a52" stroke="#c93e1d" stroke-width="2"/>
       <path d="M68 100 C62 86 84 82 88 94 C90 102 78 108 74 100" fill="#ff7a52" stroke="#c93e1d" stroke-width="2"/>
@@ -993,11 +1001,13 @@ function renderFoodSVG(dish, uid) {
     body = `<ellipse cx="80" cy="126" rx="50" ry="11" fill="#00000014"/>
       <path d="M26 76 Q26 126 80 126 Q134 126 134 76 Z" fill="#fff5f5" stroke="#e6c8c8" stroke-width="2.5"/>
       <ellipse cx="80" cy="76" rx="54" ry="19" fill="#ffd6dc"/>
+      <!-- 삼각 수박 조각 + 얼음 -->
       <polygon points="48,76 74,56 76,80" fill="#e83f48" stroke="#4f9b4c" stroke-width="3"/>
       <polygon points="84,80 108,58 112,80" fill="#e83f48" stroke="#4f9b4c" stroke-width="3"/>
       <rect x="74" y="68" width="11" height="10" rx="2" fill="#ffffffcc" stroke="#99d6f5" stroke-width="1.2"/>`;
   } else if (st === 'onigiri') {
     body = `<ellipse cx="80" cy="122" rx="52" ry="11" fill="#00000012"/>
+      <!-- 삼각 주먹밥 2개 -->
       <path d="M56 54 Q64 42 72 54 L94 98 Q98 108 86 108 L42 108 Q30 108 34 98 Z" fill="#ffffff" stroke="#dfd3c4" stroke-width="2.5"/>
       <rect x="46" y="84" width="36" height="24" rx="4" fill="#232824"/>
       <path d="M96 58 Q104 46 112 58 L132 100 Q136 110 124 110 L84 110 Q72 110 76 100 Z" fill="#ffffff" stroke="#dfd3c4" stroke-width="2.5"/>
@@ -1157,7 +1167,8 @@ function renderFoodSVG(dish, uid) {
     body = `<ellipse cx="80" cy="124" rx="56" ry="12" fill="#00000014"/>
       <ellipse cx="80" cy="88" rx="60" ry="34" fill="#ffffff" stroke="#dfd2c5" stroke-width="2.5"/>
       ${isChicken
-        ? `<g transform="rotate(-18 66 80)">
+        ? `<!-- 닭다리 2개 -->
+           <g transform="rotate(-18 66 80)">
              <rect x="78" y="76" width="22" height="8" rx="4" fill="#fff5e6" stroke="#d9c6a8"/>
              <circle cx="101" cy="78" r="4" fill="#fff5e6"/><circle cx="101" cy="83" r="4" fill="#fff5e6"/>
              <ellipse cx="62" cy="80" rx="22" ry="14" fill="${fCol}" stroke="#8c4d10" stroke-width="2"/>
@@ -1313,8 +1324,10 @@ function getSeasonalPairing(dish, season, weather, meal, idx) {
   const pool = SEASONAL_DESSERTS[season] || SEASONAL_DESSERTS['가을'];
   const hash = (dish.i * 7 + idx * 3 + new Date().getDate()) % 100;
 
+  // 1) 현재 계절에 실제로 구할 수 있는 제철 과일 선택
   const fruit = pool.fruits[hash % pool.fruits.length];
 
+  // 2) 음식 성격 + 날씨 + 식사 시간에 맞춰 차/커피 선택
   const isCafeDish = /(토스트|샌드위치|버거|베이글|크로와상|와플|팬케이크|파스타|스파게티|피자|샐러드|브런치|케이크|티라미수|스콘|소금빵|크로플|리조또|스테이크|함박|돈가스)/.test(dish.name);
   const isNight = (meal === '저녁' || meal === '야식');
   const wantWarm = (season === '겨울' || season === '가을' || weather === '비' || weather === '눈');
@@ -1353,19 +1366,27 @@ function timeMeal(h) {
   return '야식';
 }
 
+let userSelectedMeal = false;
+let userSelectedWeather = false;
+
 function update() {
   const d = now();
   document.querySelector('#clock').textContent = d.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
   document.querySelector('#date').textContent = d.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
   document.querySelector('#season').textContent = seasonOf(d.getMonth() + 1) + ' 제철 메뉴 · 과일·차·커피';
-  if (!document.activeElement || document.activeElement.id !== 'meal') {
+  if (!userSelectedMeal && (!document.activeElement || document.activeElement.id !== 'meal')) {
     document.querySelector('#meal').value = timeMeal(d.getHours());
   }
 }
+
+document.querySelector('#meal').addEventListener('change', () => {
+  userSelectedMeal = true;
+});
+
 update();
 setInterval(update, 15000);
 
-const KEY = 'what-to-eat-history-v2';
+const KEY = 'what-to-eat-history-v3';
 const LIMIT_DAYS = 4;
 const THEME_LIMIT_DAYS = 14;
 const PICK_COUNT = 5;
@@ -1383,30 +1404,71 @@ function getLunchTheme(name) {
   return null;
 }
 
-function getHistory() {
-  try { return JSON.parse(localStorage.getItem(KEY) || '{}'); }
-  catch { return {}; }
+function isLunchNoodleOrLight(dish) {
+  return RE_NOODLE.test(dish.name) || RE_PASTA.test(dish.name) || RE_STUDENT.test(dish.name);
 }
 
-function isBlocked(dish, h, nowMs, isLunch) {
-  const t = h[dish.name];
+function isLunchRiceOrStew(dish) {
+  return !isLunchNoodleOrLight(dish);
+}
+
+function makeHistoryKey(meal, dishName) {
+  return `${meal}::${dishName}`;
+}
+
+function getLimitDays(meal, dishName) {
+  if (meal === '점심' && getLunchTheme(dishName)) return THEME_LIMIT_DAYS;
+  return LIMIT_DAYS;
+}
+
+function getHistory() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(KEY) || '{}');
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveHistory(h) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(h));
+  } catch {
+    // 저장소 접근 제한 환경에서도 추천 기능은 정상 동작
+  }
+}
+
+function cleanExpiredHistory(h, nowMs) {
+  for (const key of Object.keys(h)) {
+    const t = h[key];
+    const sepIdx = key.indexOf('::');
+    if (typeof t !== 'number' || !Number.isFinite(t) || sepIdx === -1) {
+      delete h[key];
+      continue;
+    }
+    const meal = key.slice(0, sepIdx);
+    const dishName = key.slice(sepIdx + 2);
+    const maxDays = getLimitDays(meal, dishName);
+    if (nowMs - t >= maxDays * 864e5) {
+      delete h[key];
+    }
+  }
+}
+
+function isBlocked(dish, meal, h, nowMs) {
+  const t = h[makeHistoryKey(meal, dish.name)];
   if (!t) return false;
-  const theme = isLunch ? getLunchTheme(dish.name) : null;
-  const days = theme ? THEME_LIMIT_DAYS : LIMIT_DAYS;
+  const days = getLimitDays(meal, dish.name);
   return (nowMs - t) < days * 864e5;
 }
 
 function showHistory() {
   const h = getHistory();
   const nowMs = Date.now();
-  const activeCount = dishes.filter(d => {
-    const t = h[d.name];
-    if (!t) return false;
-    const days = getLunchTheme(d.name) ? THEME_LIMIT_DAYS : LIMIT_DAYS;
-    return (nowMs - t) < days * 864e5;
-  }).length;
+  cleanExpiredHistory(h, nowMs);
+  const activeCount = Object.keys(h).length;
   document.querySelector('#history').textContent =
-    `전체 메뉴 ${dishes.length}가지 · 최근 추천 기록 ${activeCount}개 (일반 4일 · 점심 특화 14일 주기 저장)`;
+    `전체 메뉴 ${dishes.length}가지 · 최근 추천 기록 ${activeCount}개 (식사별 분리 · 일반 4일 · 점심 특화 14일 주기 저장)`;
 }
 showHistory();
 
@@ -1419,9 +1481,20 @@ function shuffle(arr) {
   return a;
 }
 
+function sortByOldestHistory(arr, meal, h) {
+  return shuffle(arr).sort((a, b) => {
+    const ta = h[makeHistoryKey(meal, a.name)] || 0;
+    const tb = h[makeHistoryKey(meal, b.name)] || 0;
+    return ta - tb;
+  });
+}
+
 function buildMealPool(meal, weather, season, h, nowMs) {
   const isLunch = (meal === '점심');
+  const isDinner = (meal === '저녁');
   const tags = [];
+  let widenedWeather = false;
+  let widenedSeason = false;
 
   const matchMeal = (x) => {
     if (x.meals.includes(meal)) return true;
@@ -1430,31 +1503,51 @@ function buildMealPool(meal, weather, season, h, nowMs) {
   };
 
   let pool = dishes.filter(x =>
-    matchMeal(x) && x.weathers.includes(weather) && x.seasons.includes(season) && !isBlocked(x, h, nowMs, isLunch)
+    matchMeal(x) && x.weathers.includes(weather) && x.seasons.includes(season) && !isBlocked(x, meal, h, nowMs)
   );
 
-  if (pool.length < 15) {
-    const wider = dishes.filter(x =>
-      matchMeal(x) && x.seasons.includes(season) && !isBlocked(x, h, nowMs, isLunch) && !pool.includes(x)
-    );
-    pool.push(...wider);
-    if (wider.length) tags.push('조건에 맞는 메뉴가 적어 날씨 조건을 넓혔어요');
-  }
-  if (pool.length < 15) {
-    const wider = dishes.filter(x =>
-      matchMeal(x) && !isBlocked(x, h, nowMs, isLunch) && !pool.includes(x)
-    );
-    pool.push(...wider);
-    if (wider.length) tags.push('계절 조건도 넓혀 골랐어요');
-  }
-  if (pool.length < PICK_COUNT) {
-    for (const k of Object.keys(h)) delete h[k];
-    pool = dishes.filter(x => matchMeal(x));
-    tags.push('추천 가능한 메뉴를 모두 사용해 기록을 새로 시작했어요');
-  }
-  if (!pool.length) pool = dishes.slice();
+  const needsMoreForRatio = (list) => {
+    if (list.length < 15) return true;
+    if (isLunch) {
+      const riceCnt = list.filter(isLunchRiceOrStew).length;
+      const lightCnt = list.filter(isLunchNoodleOrLight).length;
+      if (riceCnt < 3 || lightCnt < 2) return true;
+    }
+    if (isDinner) {
+      const banjuCnt = list.filter(x => RE_BANJU.test(x.name)).length;
+      const normalCnt = list.length - banjuCnt;
+      if (banjuCnt < 3 || normalCnt < 3) return true;
+    }
+    return false;
+  };
 
-  return { pool, tags };
+  if (needsMoreForRatio(pool)) {
+    const wider = dishes.filter(x =>
+      matchMeal(x) && x.seasons.includes(season) && !isBlocked(x, meal, h, nowMs) && !pool.includes(x)
+    );
+    if (wider.length) {
+      pool.push(...wider);
+      widenedWeather = true;
+    }
+  }
+  if (needsMoreForRatio(pool)) {
+    const wider = dishes.filter(x =>
+      matchMeal(x) && !isBlocked(x, meal, h, nowMs) && !pool.includes(x)
+    );
+    if (wider.length) {
+      pool.push(...wider);
+      widenedSeason = true;
+    }
+  }
+
+  if (widenedWeather) tags.push('조건에 맞는 메뉴가 적어 날씨 조건을 넓혔어요');
+  if (widenedSeason) tags.push('계절 조건도 넓혀 골랐어요');
+
+  // 추천 기록을 전체 삭제하지 않고, 후보 부족 시 오래전에 추천한 메뉴부터 순차 재사용
+  const blockedForMeal = dishes.filter(x => matchMeal(x) && !pool.includes(x));
+  const oldestBlocked = sortByOldestHistory(blockedForMeal, meal, h);
+
+  return { pool, oldestBlocked, tags };
 }
 
 function pickFromGroup(pool, usedSet, predicate) {
@@ -1462,6 +1555,13 @@ function pickFromGroup(pool, usedSet, predicate) {
   if (!cands.length) return null;
   usedSet.add(cands[0].name);
   return cands[0];
+}
+
+function pickOldestFromGroup(orderedPool, usedSet, predicate) {
+  const found = orderedPool.find(x => !usedSet.has(x.name) && predicate(x));
+  if (!found) return null;
+  usedSet.add(found.name);
+  return found;
 }
 
 function recommend() {
@@ -1473,29 +1573,26 @@ function recommend() {
   const isLunch = (meal === '점심');
   const isDinner = (meal === '저녁');
 
-  let h = getHistory();
-  for (const dish of dishes) {
-    const t = h[dish.name];
-    if (t) {
-      const maxDays = getLunchTheme(dish.name) ? THEME_LIMIT_DAYS : LIMIT_DAYS;
-      if (nowMs - t >= maxDays * 864e5) delete h[dish.name];
-    }
-  }
+  const h = getHistory();
+  cleanExpiredHistory(h, nowMs);
 
-  const { pool, tags } = buildMealPool(meal, weather, season, h, nowMs);
+  const { pool, oldestBlocked, tags } = buildMealPool(meal, weather, season, h, nowMs);
   const used = new Set();
   const picks = [];
+  let reusedOldHistory = false;
 
   if (isLunch) {
-    const soulPick = pickFromGroup(pool, used, x => RE_SOUL.test(x.name));
+    // 점심 5종 구성 목표: 밥·찌개류 3종 (60%) + 면·간편식류 2종 (40%)
+    const soulPick = pickFromGroup(pool, used, x => RE_SOUL.test(x.name) && isLunchRiceOrStew(x));
     if (soulPick) picks.push(soulPick);
 
-    while (picks.length < 3) {
-      const ricePick = pickFromGroup(pool, used, x => !RE_NOODLE.test(x.name) && !RE_STUDENT.test(x.name));
+    while (picks.filter(isLunchRiceOrStew).length < 3) {
+      const ricePick = pickFromGroup(pool, used, isLunchRiceOrStew);
       if (!ricePick) break;
       picks.push(ricePick);
     }
 
+    // 4번째 슬롯: 파스타 계열 (2주 주기) 우선, 없으면 면류
     const pastaPick = pickFromGroup(pool, used, x => RE_PASTA.test(x.name));
     if (pastaPick) {
       picks.push(pastaPick);
@@ -1504,56 +1601,134 @@ function recommend() {
       if (noodlePick) picks.push(noodlePick);
     }
 
-    const preferStudent = (Math.random() < 0.65);
-    let fifthPick = preferStudent
-      ? pickFromGroup(pool, used, x => RE_STUDENT.test(x.name))
-      : pickFromGroup(pool, used, x => RE_NOODLE.test(x.name) && !RE_PASTA.test(x.name));
-    if (!fifthPick) {
-      fifthPick = pickFromGroup(pool, used, x => RE_NOODLE.test(x.name) || RE_STUDENT.test(x.name));
+    // 5번째 슬롯: 버거·토스트 계열 (2주 주기)과 일반 면류를 조화롭게 배치
+    if (picks.filter(isLunchNoodleOrLight).length < 2) {
+      const preferStudent = (Math.random() < 0.65);
+      let fifthPick = preferStudent
+        ? pickFromGroup(pool, used, x => RE_STUDENT.test(x.name))
+        : pickFromGroup(pool, used, x => RE_NOODLE.test(x.name) && !RE_PASTA.test(x.name));
+      if (!fifthPick) {
+        fifthPick = pickFromGroup(pool, used, isLunchNoodleOrLight);
+      }
+      if (fifthPick) picks.push(fifthPick);
     }
-    if (fifthPick) picks.push(fifthPick);
 
+    // 미차단 후보 내에서 부족한 슬롯을 다른 카테고리로 자연스럽게 보충
     while (picks.length < PICK_COUNT) {
       const anyPick = pickFromGroup(pool, used, () => true);
       if (!anyPick) break;
       picks.push(anyPick);
     }
+
+    // 그래도 부족하면 오래전에 추천된 메뉴부터 순차 재사용 (비율 보완 우선)
+    while (picks.length < PICK_COUNT) {
+      const needRice = picks.filter(isLunchRiceOrStew).length < 3;
+      const needLight = picks.filter(isLunchNoodleOrLight).length < 2;
+      let fallback = null;
+      if (needRice) fallback = pickOldestFromGroup(oldestBlocked, used, isLunchRiceOrStew);
+      if (!fallback && needLight) fallback = pickOldestFromGroup(oldestBlocked, used, isLunchNoodleOrLight);
+      if (!fallback) fallback = pickOldestFromGroup(oldestBlocked, used, () => true);
+      if (!fallback) break;
+      picks.push(fallback);
+      reusedOldHistory = true;
+    }
   } else if (isDinner) {
+    // 저녁 5종 구성: 반주 어울림 메뉴 2~3종 + 일반 저녁 식사 2~3종 균형 배치
     const banjuTarget = 2 + (Math.random() < 0.5 ? 1 : 0);
-    while (picks.length < banjuTarget) {
+    const normalTarget = PICK_COUNT - banjuTarget;
+
+    while (picks.filter(x => RE_BANJU.test(x.name)).length < banjuTarget) {
       const bPick = pickFromGroup(pool, used, x => RE_BANJU.test(x.name));
       if (!bPick) break;
       picks.push(bPick);
     }
+    while (picks.filter(x => !RE_BANJU.test(x.name)).length < normalTarget) {
+      const nPick = pickFromGroup(pool, used, x => !RE_BANJU.test(x.name));
+      if (!nPick) break;
+      picks.push(nPick);
+    }
+
+    // 후보가 부족한 그룹이 있으면 남은 미차단 후보에서 자연스럽게 보충
     while (picks.length < PICK_COUNT) {
       const dPick = pickFromGroup(pool, used, () => true);
       if (!dPick) break;
       picks.push(dPick);
     }
+
+    // 그래도 부족하면 오래된 기록부터 순차 재사용
+    while (picks.length < PICK_COUNT) {
+      const needNormal = picks.filter(x => !RE_BANJU.test(x.name)).length < normalTarget;
+      const needBanju = picks.filter(x => RE_BANJU.test(x.name)).length < banjuTarget;
+      let fallback = null;
+      if (needNormal) fallback = pickOldestFromGroup(oldestBlocked, used, x => !RE_BANJU.test(x.name));
+      if (!fallback && needBanju) fallback = pickOldestFromGroup(oldestBlocked, used, x => RE_BANJU.test(x.name));
+      if (!fallback) fallback = pickOldestFromGroup(oldestBlocked, used, () => true);
+      if (!fallback) break;
+      picks.push(fallback);
+      reusedOldHistory = true;
+    }
   } else {
+    // 아침 · 간식 · 야식: 미차단 후보 우선 추천, 부족 시 오래된 기록부터 순차 보충
     while (picks.length < PICK_COUNT) {
       const mPick = pickFromGroup(pool, used, () => true);
       if (!mPick) break;
       picks.push(mPick);
     }
+    while (picks.length < PICK_COUNT) {
+      const fallback = pickOldestFromGroup(oldestBlocked, used, () => true);
+      if (!fallback) break;
+      picks.push(fallback);
+      reusedOldHistory = true;
+    }
   }
 
-  picks.forEach(x => { h[x.name] = nowMs; });
-  localStorage.setItem(KEY, JSON.stringify(h));
+  // 최종 안전장치: 어떤 조건에서도 추천 결과가 비어 있지 않도록 전체 메뉴에서 보충
+  if (picks.length < PICK_COUNT) {
+    const allOrdered = sortByOldestHistory(dishes, meal, h);
+    while (picks.length < PICK_COUNT) {
+      const safePick = pickOldestFromGroup(allOrdered, used, () => true);
+      if (!safePick) break;
+      picks.push(safePick);
+      reusedOldHistory = true;
+    }
+  }
+
+  if (reusedOldHistory) {
+    tags.push('추천 가능한 새 메뉴가 적어 오래전에 추천했던 메뉴부터 다시 포함했어요');
+  }
+
+  picks.forEach((x, idx) => {
+    h[makeHistoryKey(meal, x.name)] = nowMs + idx;
+  });
+  saveHistory(h);
+
+  const actualLunchLight = isLunch ? picks.filter(isLunchNoodleOrLight).length : 0;
+  const actualLunchRice = isLunch ? picks.length - actualLunchLight : 0;
+  const lunchRicePct = picks.length ? Math.round((actualLunchRice / picks.length) * 100) : 0;
+  const lunchLightPct = picks.length ? (100 - lunchRicePct) : 0;
+
+  const actualDinnerBanju = isDinner ? picks.filter(x => RE_BANJU.test(x.name)).length : 0;
+  const actualDinnerNormal = isDinner ? picks.length - actualDinnerBanju : 0;
 
   function getRoleBadge(dish) {
     if (isLunch) {
       if (RE_SOUL.test(dish.name)) return '🔥 소울푸드 · 2주 주기';
       if (RE_PASTA.test(dish.name)) return '🍝 파스타·리조또 · 2주 주기';
       if (RE_STUDENT.test(dish.name)) return '🍔 버거·토스트 · 2주 주기';
-      if (RE_NOODLE.test(dish.name)) return '🍜 점심 면류 (40%)';
-      return '🍚 점심 밥·찌개 (60%)';
+      if (RE_NOODLE.test(dish.name)) return '🍜 점심 면류';
+      return '🍚 점심 밥·찌개';
     }
     if (isDinner && RE_BANJU.test(dish.name)) {
       return '🍶 반주·술안주 궁합';
     }
     return STYLE_LABEL[detectStyle(dish.name)];
   }
+
+  const lunchTipText = (actualLunchRice === 3 && actualLunchLight === 2)
+    ? `🍽️ 점심은 <strong>밥·찌개 60%(3종) + 면·간편식 40%(2종)</strong> 비율로 구성했어요. 소울푸드·파스타·버거/토스트는 <strong>2주(14일)</strong>, 일반 메뉴는 <strong>4일</strong> 동안 중복 추천되지 않아요.`
+    : `🍽️ 점심은 현재 후보 구성에 맞춰 <strong>밥·찌개 ${lunchRicePct}%(${actualLunchRice}종) + 면·간편식 ${lunchLightPct}%(${actualLunchLight}종)</strong> 비율로 구성했어요. 소울푸드·파스타·버거/토스트는 <strong>2주(14일)</strong>, 일반 메뉴는 <strong>4일</strong> 동안 중복 추천되지 않아요.`;
+
+  const dinnerTipText = `🍶 저녁은 <strong>반주와 어울리는 메뉴 ${actualDinnerBanju}종 + 든든한 식사 메뉴 ${actualDinnerNormal}종</strong>으로 총 ${picks.length}가지를 추천했어요. 추천된 메뉴는 <strong>4일</strong> 동안 다시 나오지 않아요.`;
 
   const result = document.querySelector('#result');
   result.innerHTML = `
@@ -1617,10 +1792,10 @@ function recommend() {
     <div class="tip">
       ${tags.length ? 'ℹ️ ' + tags.join(' · ') + '<br>' : ''}
       ${isLunch
-        ? '🍽️ 점심은 <strong>밥·찌개 60%(3종) + 면·간편식 40%(2종)</strong> 비율로 구성했어요. 소울푸드·파스타·버거/토스트는 <strong>2주(14일)</strong>, 일반 메뉴는 <strong>4일</strong> 동안 중복 추천되지 않아요.'
+        ? lunchTipText
         : isDinner
-          ? '🍶 저녁은 <strong>반주와 어울리는 메뉴</strong>와 든든한 식사를 함께 담아 5가지를 추천했어요. 추천된 메뉴는 <strong>4일</strong> 동안 다시 나오지 않아요.'
-          : `🌿 ${season} 계절감과 ${weather} 날씨를 고려해 5가지를 추천했어요. 추천된 메뉴는 <strong>4일</strong> 동안 다시 나오지 않아요.`}
+          ? dinnerTipText
+          : `🌿 ${season} 계절감과 ${weather} 날씨를 고려해 ${picks.length}가지를 추천했어요. 추천된 메뉴는 <strong>4일</strong> 동안 다시 나오지 않아요.`}
     </div>
   `;
   result.classList.add('show');
@@ -1634,24 +1809,32 @@ let currentRegionLabel = DEFAULT_COORDS.place;
 
 function getMapRegionKeyword() {
   const rawPlace = (currentRegionLabel || DEFAULT_COORDS.place).trim();
-  if (!rawPlace || rawPlace === '현재 위치') return '수원';
+  // 위치정보를 허용한 경우('현재 위치')에는 지역명을 고정하지 않고 지도 앱의 현재 위치 검색을 활용
+  if (rawPlace === '현재 위치') return '';
   return rawPlace.replace(/(특별시|광역시|특별자치시|특별자치도|시|도)$/g, '').trim() || '수원';
 }
 
 function openMapSearch(provider, menuName) {
-  const cleanMenu = (menuName || '').trim();
-  if (!cleanMenu) {
-    toast('먼저 추천 메뉴를 확인해 주세요.');
-    return;
-  }
-  const regionKeyword = getMapRegionKeyword();
-  const query = encodeURIComponent(`${regionKeyword} ${cleanMenu}`.trim());
-  const url =
-    provider === 'kakao'
-      ? `https://map.kakao.com/?q=${query}`
-      : `https://map.naver.com/v5/search/${query}`;
+  try {
+    const cleanMenu = (menuName || '').trim();
+    if (!cleanMenu) {
+      toast('먼저 추천 메뉴를 확인해 주세요.');
+      return;
+    }
+    const regionKeyword = getMapRegionKeyword();
+    const query = encodeURIComponent(regionKeyword ? `${regionKeyword} ${cleanMenu}` : cleanMenu);
+    const url =
+      provider === 'kakao'
+        ? `https://map.kakao.com/?q=${query}`
+        : `https://map.naver.com/v5/search/${query}`;
 
-  window.open(url, '_blank', 'noopener,noreferrer');
+    const opened = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!opened) {
+      window.location.href = url;
+    }
+  } catch (e) {
+    toast('지도 페이지를 열지 못했어요. 잠시 후 다시 시도해 주세요.');
+  }
 }
 
 function getCoordsWithFallback(timeoutMs = 3500) {
@@ -1660,36 +1843,50 @@ function getCoordsWithFallback(timeoutMs = 3500) {
       resolve(DEFAULT_COORDS);
       return;
     }
-    const timer = setTimeout(() => resolve(DEFAULT_COORDS), timeoutMs);
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        clearTimeout(timer);
-        resolve({
-          lat: pos.coords.latitude,
-          lon: pos.coords.longitude,
-          place: '현재 위치',
-        });
-      },
-      () => {
-        clearTimeout(timer);
-        resolve(DEFAULT_COORDS);
-      },
-      { enableHighAccuracy: false, timeout: timeoutMs, maximumAge: 600000 }
-    );
+    let settled = false;
+    const finish = (coords) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve(coords);
+    };
+    const timer = setTimeout(() => finish(DEFAULT_COORDS), timeoutMs);
+    try {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          finish({
+            lat: pos.coords.latitude,
+            lon: pos.coords.longitude,
+            place: '현재 위치',
+          });
+        },
+        () => finish(DEFAULT_COORDS),
+        { enableHighAccuracy: false, timeout: timeoutMs, maximumAge: 600000 }
+      );
+    } catch {
+      finish(DEFAULT_COORDS);
+    }
   });
 }
 
 function mapOpenMeteoToOption(code, precipitation) {
-  if (precipitation > 0 && (code >= 71 && code <= 77 || code >= 85 && code <= 86)) {
+  const c = Number.isFinite(code) ? code : 0;
+  const p = Number.isFinite(precipitation) ? precipitation : 0;
+
+  // 1) 눈 WMO 코드 우선 판별 (71~77: 눈/싸락눈, 85~86: 눈 소나기)
+  if ((c >= 71 && c <= 77) || c === 85 || c === 86) {
     return '눈';
   }
-  if (precipitation > 0 || (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || (code >= 95 && code <= 99)) {
+  // 2) 비/이슬비/소나기/뇌우 WMO 코드 판별
+  if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || (c >= 95 && c <= 99)) {
     return '비';
   }
-  if (code >= 71 && code <= 86) {
-    return '눈';
+  // 3) 코드가 애매하더라도 실제 강수량이 감지되면 비로 판별
+  if (p > 0) {
+    return '비';
   }
-  if (code === 2 || code === 3 || code === 45 || code === 48) {
+  // 4) 흐림/안개 WMO 코드 판별 (2: 구름 조금~많음, 3: 흐림, 45/48: 안개)
+  if (c === 2 || c === 3 || c === 45 || c === 48) {
     return '흐림';
   }
   return '맑음';
@@ -1698,6 +1895,9 @@ function mapOpenMeteoToOption(code, precipitation) {
 async function applyAutoWeather() {
   const statusEl = document.querySelector('#weather-status');
   const weatherEl = document.querySelector('#weather');
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const fetchTimer = controller ? setTimeout(() => controller.abort(), 4500) : null;
+
   try {
     const coords = await getCoordsWithFallback();
     currentRegionLabel = coords.place || DEFAULT_COORDS.place;
@@ -1705,7 +1905,7 @@ async function applyAutoWeather() {
       `https://api.open-meteo.com/v1/forecast` +
       `?latitude=${coords.lat}&longitude=${coords.lon}` +
       `&current=temperature_2m,precipitation,weather_code&timezone=auto`;
-    const res = await fetch(url);
+    const res = await fetch(url, controller ? { signal: controller.signal } : undefined);
     if (!res.ok) throw new Error('weather fetch failed');
 
     const data = await res.json();
@@ -1713,25 +1913,29 @@ async function applyAutoWeather() {
     const mapped = mapOpenMeteoToOption(Number(cur.weather_code ?? 0), Number(cur.precipitation ?? 0));
     const tempText = typeof cur.temperature_2m === 'number' ? ` ${Math.round(cur.temperature_2m)}°C` : '';
 
-    weatherEl.value = mapped;
-    if (statusEl) {
-      statusEl.textContent = `(${currentRegionLabel}${tempText} 자동 반영)`;
+    if (!userSelectedWeather) {
+      weatherEl.value = mapped;
+      if (statusEl) {
+        statusEl.textContent = `(${currentRegionLabel}${tempText} 자동 반영)`;
+      }
     }
   } catch (err) {
     currentRegionLabel = DEFAULT_COORDS.place;
-    if (statusEl) {
+    if (!userSelectedWeather && statusEl) {
       statusEl.textContent = '(직접 선택 가능)';
     }
+  } finally {
+    if (fetchTimer) clearTimeout(fetchTimer);
   }
 }
 
 document.querySelector('#weather').addEventListener('change', () => {
+  userSelectedWeather = true;
   const statusEl = document.querySelector('#weather-status');
   if (statusEl) statusEl.textContent = '(직접 선택됨)';
 });
 
 (async function initAutoWeatherAndRecommend() {
-  await applyAutoWeather();
   const params = new URLSearchParams(location.search);
   const mealParam = params.get('meal');
   const autoParam = params.get('auto');
@@ -1739,7 +1943,11 @@ document.querySelector('#weather').addEventListener('change', () => {
 
   if (mealParam && validMeals.includes(mealParam)) {
     document.querySelector('#meal').value = mealParam;
+    userSelectedMeal = true;
   }
+
+  await applyAutoWeather();
+
   if (autoParam === '1') {
     setTimeout(() => {
       recommend();
@@ -1769,7 +1977,12 @@ document.querySelector('#share').addEventListener('click', async () => {
     }
   }
 });
+
+let deliveryFallbackTimer = null;
+let deliveryCleanupFn = null;
+
 function openDeliveryApp(service) {
+  // 배달의민족(com.sampleapp), 쿠팡이츠(com.coupang.mobile.eats)는 실제 Google Play 공식 패키지명
   const apps = {
     baemin: {
       scheme: 'baemin://',
@@ -1789,24 +2002,67 @@ function openDeliveryApp(service) {
   const isAndroid = /Android/i.test(navigator.userAgent);
   const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-  if (isAndroid || isIOS) {
-    const start = Date.now();
-    window.location.href = target.scheme;
+  try {
+    if (isAndroid || isIOS) {
+      if (deliveryCleanupFn) deliveryCleanupFn();
 
-    setTimeout(() => {
-      if (Date.now() - start < 2000) {
-        window.location.href = isAndroid ? target.storeUrl : target.webUrl;
+      let appOpened = false;
+      const cleanup = () => {
+        if (deliveryFallbackTimer) {
+          clearTimeout(deliveryFallbackTimer);
+          deliveryFallbackTimer = null;
+        }
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+        window.removeEventListener('pagehide', onAppSwitch);
+        window.removeEventListener('blur', onAppSwitch);
+        deliveryCleanupFn = null;
+      };
+      const onAppSwitch = () => {
+        appOpened = true;
+        cleanup();
+      };
+      const onVisibilityChange = () => {
+        if (document.visibilityState === 'hidden') {
+          onAppSwitch();
+        }
+      };
+
+      deliveryCleanupFn = cleanup;
+      document.addEventListener('visibilitychange', onVisibilityChange);
+      window.addEventListener('pagehide', onAppSwitch);
+      window.addEventListener('blur', onAppSwitch);
+
+      window.location.href = target.scheme;
+
+      deliveryFallbackTimer = setTimeout(() => {
+        const shouldFallback = !appOpened && document.visibilityState !== 'hidden';
+        cleanup();
+        if (shouldFallback) {
+          window.location.href = isAndroid ? target.storeUrl : target.webUrl;
+        }
+      }, 1500);
+    } else {
+      const opened = window.open(target.webUrl, '_blank', 'noopener,noreferrer');
+      if (!opened) {
+        window.location.href = target.webUrl;
       }
-    }, 1200);
-  } else {
-    window.open(target.webUrl, '_blank', 'noopener,noreferrer');
+    }
+  } catch (e) {
+    toast('배달 앱 연결 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요.');
   }
 }
+
+let toastTimer = null;
 function toast(t) {
   const el = document.querySelector('#toast');
+  if (!el) return;
   el.textContent = t;
   el.style.display = 'block';
-  setTimeout(() => el.style.display = 'none', 2800);
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.style.display = 'none';
+    toastTimer = null;
+  }, 2800);
 }
 </script>
 </body>
