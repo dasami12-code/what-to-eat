@@ -125,6 +125,50 @@ button{cursor:pointer}
 .dessert-name{font-size:17px;font-weight:800;color:var(--ink)}
 .dessert-note{font-size:12.5px;color:#6c625b;margin-top:6px;line-height:1.5}
 .tip{margin-top:16px;padding:14px 16px;background:#f5f7ee;border-radius:14px;color:#4a5e44;font-size:13.5px;line-height:1.65}
+.quote-card{
+  margin-top:16px;
+  padding:16px 18px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#fffaf3,#fff3e6);
+  border:1px solid #f2dec6;
+  box-shadow:0 6px 18px #5a32100a;
+}
+.quote-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.quote-label{
+  font-size:12.5px;
+  font-weight:800;
+  color:#b65232;
+  letter-spacing:.02em;
+}
+.quote-btns{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.quote-btn{
+  border:1px solid #e8d2b8;
+  background:#ffffff;
+  color:#57463a;
+  border-radius:999px;
+  padding:5px 11px;
+  font-size:12px;
+  font-weight:700;
+}
+.quote-btn:hover{background:#fff8f0}
+.quote-text{
+  margin:0;
+  font-size:15px;
+  font-weight:700;
+  color:#2d2520;
+  line-height:1.65;
+}
 .foot{text-align:center;color:#9a918b;font-size:12.5px;margin-top:20px}
 .history{margin-top:16px;color:var(--muted);font-size:13px;text-align:center;font-weight:600}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#292521;color:white;padding:11px 18px;border-radius:99px;font-size:13px;display:none;z-index:99} 
@@ -1356,6 +1400,136 @@ function getSeasonalPairing(dish, season, weather, meal, idx) {
   return { fruit, drink, drinkType, reason };
 }
 
+
+// ================= 3-1. 따뜻한 식사 안부·속담·격언 3단 문구 조합기 =================
+const QUOTE_OPENERS = [
+  '밥이 보약이라고 했습니다.',
+  '금강산도 식후경이라지요.',
+  '수염이 석 자라도 먹어야 양반이라고 했습니다.',
+  '한국인의 "밥 먹었어?"는 가장 다정한 안부입니다.',
+  '오늘 하루도 여기까지 오느라 참 애쓰셨습니다.',
+  '잘 먹어야 잘 버틴다는 말, 참 오래된 지혜입니다.',
+  '나를 가장 먼저 아껴주는 일은 따뜻한 한 끼를 챙기는 것입니다.',
+  '바쁘게 돌아가는 세상 속에서도 한 끼의 여유는 꼭 필요합니다.',
+  '속이 든든해야 마음도 단단해집니다.',
+  '오늘도 제 자리에서 묵묵히 애쓴 당신께 박수를 보냅니다.',
+  '거창한 진수성찬이 아니어도 함께 나누는 마음이면 충분합니다.',
+  '끼니를 거르지 않는 것만으로도 오늘 하루를 잘 지켜낸 셈입니다.',
+  '지친 날일수록 따뜻한 밥 한 그릇이 큰 힘이 됩니다.',
+  '계절이 바뀌어도 변하지 않는 위로가 바로 맛있는 한 끼입니다.',
+  '오늘 내 몸과 마음이 원하는 한 가지를 골라보는 시간입니다.'
+];
+
+const QUOTE_MIDDLES = [
+  '바쁜 일은 잠시 내려놓고,',
+  '마음이 지칠수록 내 몸을 먼저 대접해야 하니,',
+  '잘 차린 한 끼가 내일을 버티는 힘이 되어주니까,',
+  '무슨 일이 있어도 끼니만큼은 거르지 말고,',
+  '서두르지 말고 천천히 숨을 고르면서,',
+  '오늘 있었던 작은 고단함은 식탁 위에 내려두고,',
+  '내일은 또 내일의 힘이 날 수 있도록,',
+  '스스로에게 건네는 가장 쉬운 친절을 베풀며,',
+  '잠시 스마트폰과 걱정을 멈춰두고,',
+  '따뜻한 기운이 몸 끝까지 스며들도록,',
+  '오늘 하루 고생한 나에게 고맙다고 말해주면서,',
+  '무리하지 말고 든든하게 속을 채우며,'
+];
+
+const QUOTE_ENDINGS_BY_MEAL = {
+  '아침': [
+    '오늘 하루를 활기차게 열어갈 따뜻한 아침 챙겨 드세요.',
+    '든든한 아침 한 끼로 기분 좋은 하루 시작하시길 바랍니다.',
+    '천천히 꼭꼭 씹어 드시며 차분하게 하루를 열어보세요.',
+    '아침을 챙기는 그 마음이 오늘 하루를 더 단단하게 만들어 줄 거예요.'
+  ],
+  '점심': [
+    '오후 시간도 힘내서 이어갈 수 있도록 맛있는 점심 꼭 챙기세요.',
+    '낮 동안 애쓴 마음을 달래줄 든든한 한 끼 드시고 힘내세요.',
+    '잠시 쉬어가는 점심시간이 오후의 작은 활력이 되기를 바랍니다.',
+    '따뜻한 밥 한 숟갈 드시고 남은 하루도 웃으며 이어가세요.'
+  ],
+  '저녁': [
+    '하루의 피로를 녹이는 저녁 식사 따뜻하게 챙겨 드세요.',
+    '오늘 하루 수고한 나를 위해 든든하고 편안한 저녁 시간 보내세요.',
+    '맛있는 저녁 한 끼로 마음까지 포근하게 마무리하시길 바랍니다.',
+    '고단했던 하루를 다독이는 따뜻한 저녁 식사 되세요.'
+  ],
+  '야식': [
+    '늦은 밤 허기 달래는 시간, 속 편하고 따뜻하게 챙겨 드세요.',
+    '밤공기가 차가워졌으니 무리하지 않고 기분 좋게 한 끼 즐겨보세요.',
+    '오늘 하루도 고생 많으셨어요, 편안한 밤 되시길 바랍니다.',
+    '늦은 시간인 만큼 따뜻하고 다정한 한 끼로 마음을 달래보세요.'
+  ],
+  '간식': [
+    '잠시 한숨 돌리며 달콤하고 든든한 간식으로 기분 전환해 보세요.',
+    '출출할 때 건네는 작은 한 끼가 오늘의 기분 좋은 쉼표가 되길 바랍니다.',
+    '가볍지만 따뜻한 간식 한 입으로 오후에 작은 온기를 더해 보세요.',
+    '바쁜 일과 속 잠깐의 쉼표, 맛있는 간식과 함께 여유를 느껴보세요.'
+  ]
+};
+
+let lastQuoteParts = { opener: '', middle: '', ending: '', text: '' };
+let currentMealQuote = '';
+
+function pickDistinctItem(list, prevVal) {
+  if (!Array.isArray(list) || list.length === 0) return '';
+  if (list.length === 1) return list[0];
+  const candidates = list.filter(item => item !== prevVal);
+  const pool = candidates.length ? candidates : list;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function generateMealQuote(meal) {
+  const endings = QUOTE_ENDINGS_BY_MEAL[meal] || QUOTE_ENDINGS_BY_MEAL['점심'];
+  let opener = pickDistinctItem(QUOTE_OPENERS, lastQuoteParts.opener);
+  let middle = pickDistinctItem(QUOTE_MIDDLES, lastQuoteParts.middle);
+  let ending = pickDistinctItem(endings, lastQuoteParts.ending);
+  let combined = `${opener} ${middle} ${ending}`.replace(/\s+/g, ' ').trim();
+
+  if (combined === lastQuoteParts.text) {
+    opener = pickDistinctItem(QUOTE_OPENERS, opener);
+    ending = pickDistinctItem(endings, ending);
+    combined = `${opener} ${middle} ${ending}`.replace(/\s+/g, ' ').trim();
+  }
+
+  lastQuoteParts = { opener, middle, ending, text: combined };
+  currentMealQuote = combined;
+  return combined;
+}
+
+function refreshMealQuoteOnly() {
+  const meal = (document.querySelector('#meal') && document.querySelector('#meal').value) || '점심';
+  const nextQuote = generateMealQuote(meal);
+  const el = document.querySelector('#meal-quote-text');
+  if (el) {
+    el.textContent = `“${nextQuote}”`;
+  }
+  toast('새로운 밥상 한마디를 뽑았어요.');
+}
+
+async function shareMealQuoteOnly() {
+  const quote = currentMealQuote || generateMealQuote(
+    (document.querySelector('#meal') && document.querySelector('#meal').value) || '점심'
+  );
+  const msg = `🍚 오늘의 밥상 한마디\n“${quote}”\n— 오늘은 뭐 먹을까?`;
+  if (window.AndroidShare && window.AndroidShare.shareToKakao) {
+    window.AndroidShare.shareToKakao(msg);
+    return;
+  }
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: '오늘의 밥상 한마디', text: msg });
+      return;
+    } catch (e) {}
+  }
+  try {
+    await navigator.clipboard.writeText(msg);
+    toast('따뜻한 안부 문구를 복사했어요. 카카오톡에 붙여넣으세요.');
+  } catch (e) {
+    toast(msg);
+  }
+}
+
 function now() { return new Date(); }
 function seasonOf(m) { return m >= 3 && m <= 5 ? '봄' : m >= 6 && m <= 8 ? '여름' : m >= 9 && m <= 11 ? '가을' : '겨울'; }
 function timeMeal(h) {
@@ -1730,12 +1904,23 @@ function recommend() {
 
   const dinnerTipText = `🍶 저녁은 <strong>반주와 어울리는 메뉴 ${actualDinnerBanju}종 + 든든한 식사 메뉴 ${actualDinnerNormal}종</strong>으로 총 ${picks.length}가지를 추천했어요. 추천된 메뉴는 <strong>4일</strong> 동안 다시 나오지 않아요.`;
 
+  const dailyQuote = generateMealQuote(meal);
   const result = document.querySelector('#result');
   result.innerHTML = `
     <div class="result-head">
       <span class="badge">${season} · ${weather} · ${meal}</span>
       <span class="serves">오늘의 추천 ${picks.length}가지</span>
     </div>
+    <section class="quote-card" aria-label="오늘의 밥상 한마디">
+      <div class="quote-top">
+        <span class="quote-label">🍚 오늘의 밥상 한마디 · ${meal} 안부</span>
+        <div class="quote-btns">
+          <button type="button" class="quote-btn" onclick="refreshMealQuoteOnly()">🔄 다른 한마디</button>
+          <button type="button" class="quote-btn" onclick="shareMealQuoteOnly()">💌 안부 보내기</button>
+        </div>
+      </div>
+      <p class="quote-text" id="meal-quote-text">“${dailyQuote}”</p>
+    </section>
     ${picks.map((dish, i) => {
       const pair = getSeasonalPairing(dish, season, weather, meal, i);
       const isBanju = isDinner && RE_BANJU.test(dish.name);
@@ -1959,9 +2144,10 @@ document.querySelector('#share').addEventListener('click', async () => {
   const title = '오늘은 뭐 먹을까?';
   const names = [...document.querySelectorAll('.dish')].map(x => x.textContent);
   const calories = [...document.querySelectorAll('.calorie')].map(x => x.textContent);
+  const quoteLine = currentMealQuote ? `\n“${currentMealQuote}”` : '';
   const text = names.length
-    ? `${title}\n${names.map((n, i) => `${i + 1}. ${n} · ${calories[i]}`).join('\n')}`
-    : `${title} — 오늘 메뉴를 같이 골라봐요!`;
+    ? `${title}${quoteLine}\n${names.map((n, i) => `${i + 1}. ${n} · ${calories[i]}`).join('\n')}`
+    : `${title}${quoteLine} — 오늘 메뉴를 같이 골라봐요!`;
   if (window.AndroidShare && window.AndroidShare.shareToKakao) {
     window.AndroidShare.shareToKakao(text + '\n' + location.href);
     return;
