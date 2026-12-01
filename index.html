@@ -127,11 +127,39 @@ button{cursor:pointer}
 .tip{margin-top:16px;padding:14px 16px;background:#f5f7ee;border-radius:14px;color:#4a5e44;font-size:13.5px;line-height:1.65}
 .foot{text-align:center;color:#9a918b;font-size:12.5px;margin-top:20px}
 .history{margin-top:16px;color:var(--muted);font-size:13px;text-align:center;font-weight:600}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#292521;color:white;padding:11px 18px;border-radius:99px;font-size:13px;display:none;z-index:99} 
- .delivery-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#292521;color:white;padding:11px 18px;border-radius:99px;font-size:13px;display:none;z-index:99}
+.delivery-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .deliv-btn{border:1px solid var(--line);border-radius:10px;padding:8px 13px;font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:5px}
 .deliv-btn.baemin{background:#e6faf8;color:#0f8c82;border-color:#bcebe6}
-.deliv-btn.coupang{background:#eef6ff;color:#1b64da;border-color:#c6dfff} 
+.deliv-btn.coupang{background:#eef6ff;color:#1b64da;border-color:#c6dfff}
+.map-grid-2col{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:10px;
+}
+.map-btn-2col{
+  border-radius:10px;
+  padding:9px 12px;
+  font-size:13px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  transition:transform .12s ease,filter .12s ease;
+}
+.map-btn-2col:active{transform:scale(.98)}
+.map-btn-2col.kakao{
+  background:#fee500;
+  color:#191919;
+  border:1px solid #e5cf00;
+}
+.map-btn-2col.naver{
+  background:#03c75a;
+  color:#ffffff;
+  border:1px solid #02ad4e;
+}
 @media(max-width:680px){
   .wrap{padding:18px 14px 40px}
   .controls,.subgrid{grid-template-columns:1fr}
@@ -476,7 +504,7 @@ LA갈비구이|710|핏물 뺀 LA갈비를 배즙과 간장 양념에 재워 노�
 옥수수수프|330|스위트콘과 우유를 갈아 버터와 함께 부드럽고 달큰하게 끓여요.|캔옥수수 1컵, 우유 300ml, 버터 1큰술, 소금·후추|바나나|아침 간식|흐림 눈|가을 겨울
 브로콜리치즈수프|350|데친 브로콜리를 우유와 체다치즈에 넣어 고소하고 따뜻하게 끓여요.|브로콜리 150g, 우유 300ml, 체다치즈 2장, 양파 1/4개|사과|아침|눈 비 흐림|겨울
 전복내장죽|460|전복 내장을 참기름에 볶아 고소하고 깊은 풍미로 끓여낸 보양죽이에요.|전복 2마리, 쌀 100g, 참기름 1큰술, 물 800ml|배|아침 점심|비 흐림|가을 겨울
-소고기야채죽|420|다진 소고기와 당근, 애호박을 볶아 불린 쌀과 함께 부드럽게 끓여요.|다진 소고기 100g, 쌀 100g, 당근·애호박 각 1/4개, 물 800ml|사과|아침 점심|비 흐림 눈|봄 가을 겨울
+소고기야채죽|420|다진 소고기와 당근, 애호박을 볶아 불린 쌀과 함께 부드럽게 끓여요.|다진 소고기 100g, 쌀 100g, 당근·애호박 각 1/4개, 물 800ml|사과|아침 점심|비 눈 흐림|봄 가을 겨울
 단호박죽|380|삶아 으깬 단호박에 찹쌀풀과 새알심을 넣어 달큰하게 끓여요.|단호박 400g, 찹쌀가루 3큰술, 찹쌀새알심, 소금·설탕|수정과|아침 간식|비 눈 흐림|가을 겨울
 동지팥죽|430|푹 삶아 으깬 팥물에 찹쌀 새알심을 넣고 동치미와 곁들여요.|팥 150g, 찹쌀새알심 15개, 쌀 50g, 소금|귤|점심 간식|눈 흐림|겨울
 흑임자죽|390|고소한 검은깨와 불린 쌀을 곱게 갈아 뭉근하게 끓여내요.|검은깨 50g, 불린 쌀 100g, 물 700ml, 소금·꿀|배|아침 간식|눈 흐림|가을 겨울
@@ -837,7 +865,6 @@ function renderFoodSVG(dish, uid) {
       <path d="M18 74 Q18 124 80 124 Q142 124 142 74 Z" fill="#464d54" stroke="#2a2f33" stroke-width="2"/>
       <ellipse cx="80" cy="74" rx="62" ry="22" fill="#596169" stroke="#2a2f33" stroke-width="2"/>
       <ellipse cx="80" cy="75" rx="54" ry="17" fill="#d43d26"/>
-      <!-- 스팸·소시지·라면사리·체다치즈 -->
       <rect x="38" y="66" width="18" height="12" rx="3" fill="#f08080" stroke="#ba4a4a" stroke-width="1.3" transform="rotate(-12 47 72)"/>
       <ellipse cx="106" cy="70" rx="11" ry="6" fill="#d9534f" stroke="#9e2a26" stroke-width="1.3" transform="rotate(15 106 70)"/>
       <path d="M54 78 Q64 68 74 78 T94 78 T112 76" stroke="#ffe17d" stroke-width="4" fill="none" stroke-linecap="round"/>
@@ -849,7 +876,6 @@ function renderFoodSVG(dish, uid) {
       <path d="M22 76 Q22 128 80 128 Q138 128 138 76 Z" fill="#3a332e"/>
       <ellipse cx="80" cy="76" rx="58" ry="22" fill="#2b2521"/>
       <ellipse cx="80" cy="77" rx="50" ry="17" fill="#f3ead4"/>
-      <!-- 통닭 모양 + 대추 + 인삼 + 대파 -->
       <ellipse cx="80" cy="74" rx="28" ry="15" fill="#f0d5a8" stroke="#c49d68" stroke-width="2"/>
       <ellipse cx="104" cy="68" rx="10" ry="6" fill="#e8c792" stroke="#c49d68" stroke-width="1.5" transform="rotate(-25 104 68)"/>
       <ellipse cx="64" cy="72" rx="6" ry="4" fill="#9e2a22"/>
@@ -860,7 +886,6 @@ function renderFoodSVG(dish, uid) {
       <path d="M24 74 Q24 126 80 126 Q136 126 136 74 Z" fill="#ffffff" stroke="#d4c7ba" stroke-width="2"/>
       <ellipse cx="80" cy="74" rx="56" ry="20" fill="#faf5ef" stroke="#d4c7ba" stroke-width="2"/>
       <ellipse cx="80" cy="75" rx="49" ry="15" fill="#f2ead8"/>
-      <!-- 타원형 떡국떡 + 노란 지단 + 김가루 -->
       <ellipse cx="58" cy="76" rx="13" ry="7" fill="#ffffff" stroke="#e2d8c8" stroke-width="1.5" transform="rotate(-15 58 76)"/>
       <ellipse cx="82" cy="78" rx="13" ry="7" fill="#ffffff" stroke="#e2d8c8" stroke-width="1.5" transform="rotate(10 82 78)"/>
       <ellipse cx="102" cy="73" rx="12" ry="6.5" fill="#ffffff" stroke="#e2d8c8" stroke-width="1.5" transform="rotate(-8 102 73)"/>
@@ -869,7 +894,6 @@ function renderFoodSVG(dish, uid) {
       <circle cx="64" cy="70" r="3" fill="#4f9b4c"/>`;
   } else if (st === 'bungeoppang') {
     body = `<ellipse cx="80" cy="120" rx="56" ry="11" fill="#00000014"/>
-      <!-- 붕어빵 실루엣 -->
       <path d="M24 84 Q48 44 102 58 L136 46 L124 80 L136 112 L102 100 Q48 114 24 84 Z" fill="#d99338" stroke="#995c14" stroke-width="2.5"/>
       <path d="M46 72 Q62 60 78 72 M56 84 Q72 72 88 84 M48 94 Q64 84 80 94" stroke="#a86819" stroke-width="2.2" fill="none" stroke-linecap="round"/>
       <circle cx="42" cy="76" r="3.5" fill="#6b3e0d"/>
@@ -880,7 +904,6 @@ function renderFoodSVG(dish, uid) {
       <circle cx="80" cy="78" r="36" fill="#e8ae54"/>
       <ellipse cx="68" cy="68" rx="14" ry="8" fill="#c77e22" opacity="0.55" transform="rotate(-18 68 68)"/>
       <ellipse cx="94" cy="86" rx="12" ry="7" fill="#c77e22" opacity="0.55" transform="rotate(15 94 86)"/>
-      <!-- 흘러내리는 흑설탕 꿀 시럽 -->
       <path d="M72 78 Q80 94 88 78 Q84 106 80 110 Q76 106 72 78 Z" fill="#6e3614"/>`;
   } else if (st === 'hoppang') {
     body = `${steam}
@@ -891,7 +914,6 @@ function renderFoodSVG(dish, uid) {
   } else if (st === 'sweet_potato') {
     body = `${steam}
       <ellipse cx="80" cy="122" rx="54" ry="11" fill="#00000014"/>
-      <!-- 반 갈라진 노란 군고구마 -->
       <ellipse cx="64" cy="82" rx="34" ry="20" fill="#8c324a" stroke="#5e1b2d" stroke-width="2" transform="rotate(-18 64 82)"/>
       <ellipse cx="98" cy="88" rx="30" ry="19" fill="#8c324a" stroke="#5e1b2d" stroke-width="2" transform="rotate(14 98 88)"/>
       <ellipse cx="86" cy="86" rx="18" ry="14" fill="#f7c838" stroke="#d99e16" stroke-width="1.5"/>`;
@@ -951,7 +973,6 @@ function renderFoodSVG(dish, uid) {
   } else if (st === 'bossam') {
     body = `<ellipse cx="80" cy="124" rx="58" ry="12" fill="#00000014"/>
       <ellipse cx="80" cy="86" rx="62" ry="36" fill="#ffffff" stroke="#ded1c4" stroke-width="2.5"/>
-      <!-- 얇게 썬 수육/족발 + 보쌈김치 + 배추 -->
       <rect x="36" y="64" width="44" height="12" rx="5" fill="#e6c8a8" stroke="#a67c52" stroke-width="1.8"/>
       <rect x="38" y="78" width="46" height="12" rx="5" fill="#e6c8a8" stroke="#a67c52" stroke-width="1.8"/>
       <rect x="36" y="92" width="44" height="12" rx="5" fill="#e6c8a8" stroke="#a67c52" stroke-width="1.8"/>
@@ -963,7 +984,6 @@ function renderFoodSVG(dish, uid) {
       <ellipse cx="80" cy="122" rx="54" ry="12" fill="#00000016"/>
       <circle cx="80" cy="84" r="48" fill="#3a332e" stroke="#1f1b18" stroke-width="2.5"/>
       <circle cx="80" cy="84" r="40" fill="#f0c869"/>
-      <!-- 탱글한 새우 3마리 + 편마늘 + 방울토마토 -->
       <path d="M56 76 C50 60 72 56 76 68 C78 76 66 82 62 76" fill="#ff7a52" stroke="#c93e1d" stroke-width="2"/>
       <path d="M88 72 C94 58 112 64 106 78 C102 86 90 84 88 76" fill="#ff7a52" stroke="#c93e1d" stroke-width="2"/>
       <path d="M68 100 C62 86 84 82 88 94 C90 102 78 108 74 100" fill="#ff7a52" stroke="#c93e1d" stroke-width="2"/>
@@ -973,13 +993,11 @@ function renderFoodSVG(dish, uid) {
     body = `<ellipse cx="80" cy="126" rx="50" ry="11" fill="#00000014"/>
       <path d="M26 76 Q26 126 80 126 Q134 126 134 76 Z" fill="#fff5f5" stroke="#e6c8c8" stroke-width="2.5"/>
       <ellipse cx="80" cy="76" rx="54" ry="19" fill="#ffd6dc"/>
-      <!-- 삼각 수박 조각 + 얼음 -->
       <polygon points="48,76 74,56 76,80" fill="#e83f48" stroke="#4f9b4c" stroke-width="3"/>
       <polygon points="84,80 108,58 112,80" fill="#e83f48" stroke="#4f9b4c" stroke-width="3"/>
       <rect x="74" y="68" width="11" height="10" rx="2" fill="#ffffffcc" stroke="#99d6f5" stroke-width="1.2"/>`;
   } else if (st === 'onigiri') {
     body = `<ellipse cx="80" cy="122" rx="52" ry="11" fill="#00000012"/>
-      <!-- 삼각 주먹밥 2개 -->
       <path d="M56 54 Q64 42 72 54 L94 98 Q98 108 86 108 L42 108 Q30 108 34 98 Z" fill="#ffffff" stroke="#dfd3c4" stroke-width="2.5"/>
       <rect x="46" y="84" width="36" height="24" rx="4" fill="#232824"/>
       <path d="M96 58 Q104 46 112 58 L132 100 Q136 110 124 110 L84 110 Q72 110 76 100 Z" fill="#ffffff" stroke="#dfd3c4" stroke-width="2.5"/>
@@ -1139,8 +1157,7 @@ function renderFoodSVG(dish, uid) {
     body = `<ellipse cx="80" cy="124" rx="56" ry="12" fill="#00000014"/>
       <ellipse cx="80" cy="88" rx="60" ry="34" fill="#ffffff" stroke="#dfd2c5" stroke-width="2.5"/>
       ${isChicken
-        ? `<!-- 닭다리 2개 -->
-           <g transform="rotate(-18 66 80)">
+        ? `<g transform="rotate(-18 66 80)">
              <rect x="78" y="76" width="22" height="8" rx="4" fill="#fff5e6" stroke="#d9c6a8"/>
              <circle cx="101" cy="78" r="4" fill="#fff5e6"/><circle cx="101" cy="83" r="4" fill="#fff5e6"/>
              <ellipse cx="62" cy="80" rx="22" ry="14" fill="${fCol}" stroke="#8c4d10" stroke-width="2"/>
@@ -1296,10 +1313,8 @@ function getSeasonalPairing(dish, season, weather, meal, idx) {
   const pool = SEASONAL_DESSERTS[season] || SEASONAL_DESSERTS['가을'];
   const hash = (dish.i * 7 + idx * 3 + new Date().getDate()) % 100;
 
-  // 1) 현재 계절에 실제로 구할 수 있는 제철 과일 선택
   const fruit = pool.fruits[hash % pool.fruits.length];
 
-  // 2) 음식 성격 + 날씨 + 식사 시간에 맞춰 차/커피 선택
   const isCafeDish = /(토스트|샌드위치|버거|베이글|크로와상|와플|팬케이크|파스타|스파게티|피자|샐러드|브런치|케이크|티라미수|스콘|소금빵|크로플|리조또|스테이크|함박|돈가스)/.test(dish.name);
   const isNight = (meal === '저녁' || meal === '야식');
   const wantWarm = (season === '겨울' || season === '가을' || weather === '비' || weather === '눈');
@@ -1408,7 +1423,6 @@ function buildMealPool(meal, weather, season, h, nowMs) {
   const isLunch = (meal === '점심');
   const tags = [];
 
-  // For lunch, also allow pasta/burger/toast items even if tagged 아침/간식/저녁 so 2-week pools stay rich
   const matchMeal = (x) => {
     if (x.meals.includes(meal)) return true;
     if (isLunch && (RE_PASTA.test(x.name) || RE_STUDENT.test(x.name))) return true;
@@ -1460,7 +1474,6 @@ function recommend() {
   const isDinner = (meal === '저녁');
 
   let h = getHistory();
-  // Clean expired entries
   for (const dish of dishes) {
     const t = h[dish.name];
     if (t) {
@@ -1474,9 +1487,6 @@ function recommend() {
   const picks = [];
 
   if (isLunch) {
-    // 점심 5종 구성:
-    // - 밥·찌개류 3종 (60%): 그중 1종은 2주 주기 남성 소울푸드(돈가스·제육·순대국 계열) 우선 + 나머지 2종 일반 찌개/밥류
-    // - 면·간편식류 2종 (40%): 2주 주기 파스타 계열 / 2주 주기 학생 선호 햄버거·토스트 계열 및 계절 면류 조화
     const soulPick = pickFromGroup(pool, used, x => RE_SOUL.test(x.name));
     if (soulPick) picks.push(soulPick);
 
@@ -1486,7 +1496,6 @@ function recommend() {
       picks.push(ricePick);
     }
 
-    // 4번째 슬롯: 여성 선호 파스타 계열 (2주 주기) 우선
     const pastaPick = pickFromGroup(pool, used, x => RE_PASTA.test(x.name));
     if (pastaPick) {
       picks.push(pastaPick);
@@ -1495,7 +1504,6 @@ function recommend() {
       if (noodlePick) picks.push(noodlePick);
     }
 
-    // 5번째 슬롯: 학생 선호 버거·토스트 계열 (2주 주기)와 일반 면류를 번갈아/조화롭게 배치
     const preferStudent = (Math.random() < 0.65);
     let fifthPick = preferStudent
       ? pickFromGroup(pool, used, x => RE_STUDENT.test(x.name))
@@ -1505,14 +1513,12 @@ function recommend() {
     }
     if (fifthPick) picks.push(fifthPick);
 
-    // 부족한 슬롯 보충
     while (picks.length < PICK_COUNT) {
       const anyPick = pickFromGroup(pool, used, () => true);
       if (!anyPick) break;
       picks.push(anyPick);
     }
   } else if (isDinner) {
-    // 저녁 5종 구성: 반주 어울림 메뉴(삼겹살·닭볶음탕·감자탕·보쌈 등) 2~3종 + 든든한 저녁 식사 2~3종
     const banjuTarget = 2 + (Math.random() < 0.5 ? 1 : 0);
     while (picks.length < banjuTarget) {
       const bPick = pickFromGroup(pool, used, x => RE_BANJU.test(x.name));
@@ -1525,7 +1531,6 @@ function recommend() {
       picks.push(dPick);
     }
   } else {
-    // 아침 · 간식 · 야식: 조건에 맞는 메뉴 5종 무작위 추천
     while (picks.length < PICK_COUNT) {
       const mPick = pickFromGroup(pool, used, () => true);
       if (!mPick) break;
@@ -1559,6 +1564,7 @@ function recommend() {
     ${picks.map((dish, i) => {
       const pair = getSeasonalPairing(dish, season, weather, meal, i);
       const isBanju = isDinner && RE_BANJU.test(dish.name);
+      const safeMenu = encodeURIComponent(dish.name);
       return `
       <section class="dish-card">
         <div class="dish-top">
@@ -1574,6 +1580,10 @@ function recommend() {
             <div class="delivery-btns">
               <button type="button" class="deliv-btn baemin" onclick="openDeliveryApp('baemin')">🛵 배달의민족</button>
               <button type="button" class="deliv-btn coupang" onclick="openDeliveryApp('coupangeats')">🚀 쿠팡이츠</button>
+            </div>
+            <div class="map-grid-2col">
+              <button type="button" class="map-btn-2col kakao" onclick="openMapSearch('kakao', decodeURIComponent('${safeMenu}'))">🗺️ 카카오맵 찾기</button>
+              <button type="button" class="map-btn-2col naver" onclick="openMapSearch('naver', decodeURIComponent('${safeMenu}'))">📍 네이버 지도 찾기</button>
             </div>
           </div>
         </div>
@@ -1620,6 +1630,29 @@ function recommend() {
 document.querySelector('#recommend').addEventListener('click', recommend);
 
 const DEFAULT_COORDS = { lat: 37.2636, lon: 127.0286, place: '수원시' };
+let currentRegionLabel = DEFAULT_COORDS.place;
+
+function getMapRegionKeyword() {
+  const rawPlace = (currentRegionLabel || DEFAULT_COORDS.place).trim();
+  if (!rawPlace || rawPlace === '현재 위치') return '수원';
+  return rawPlace.replace(/(특별시|광역시|특별자치시|특별자치도|시|도)$/g, '').trim() || '수원';
+}
+
+function openMapSearch(provider, menuName) {
+  const cleanMenu = (menuName || '').trim();
+  if (!cleanMenu) {
+    toast('먼저 추천 메뉴를 확인해 주세요.');
+    return;
+  }
+  const regionKeyword = getMapRegionKeyword();
+  const query = encodeURIComponent(`${regionKeyword} ${cleanMenu}`.trim());
+  const url =
+    provider === 'kakao'
+      ? `https://map.kakao.com/?q=${query}`
+      : `https://map.naver.com/v5/search/${query}`;
+
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
 
 function getCoordsWithFallback(timeoutMs = 3500) {
   return new Promise((resolve) => {
@@ -1667,6 +1700,7 @@ async function applyAutoWeather() {
   const weatherEl = document.querySelector('#weather');
   try {
     const coords = await getCoordsWithFallback();
+    currentRegionLabel = coords.place || DEFAULT_COORDS.place;
     const url =
       `https://api.open-meteo.com/v1/forecast` +
       `?latitude=${coords.lat}&longitude=${coords.lon}` +
@@ -1681,9 +1715,10 @@ async function applyAutoWeather() {
 
     weatherEl.value = mapped;
     if (statusEl) {
-      statusEl.textContent = `(${coords.place}${tempText} 자동 반영)`;
+      statusEl.textContent = `(${currentRegionLabel}${tempText} 자동 반영)`;
     }
   } catch (err) {
+    currentRegionLabel = DEFAULT_COORDS.place;
     if (statusEl) {
       statusEl.textContent = '(직접 선택 가능)';
     }
