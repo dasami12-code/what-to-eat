@@ -1395,9 +1395,9 @@ function recommend() {
             <div class="meta">오늘의 ${season} ${meal} 추천 메뉴</div>
             <div class="calorie">1인 섭취량 약 ${dish.cal} kcal</div>
             <div class="delivery-btns">
-              <button type="button" class="deliv-btn baemin" onclick="openDeliveryApp('baemin')">🛵 배달의민족</button>
-              <button type="button" class="deliv-btn coupang" onclick="openDeliveryApp('coupangeats')">🚀 쿠팡이츠</button>
-            </div>
+           <button type="button" class="deliv-btn baemin" onclick="openDeliveryApp('baemin', decodeURIComponent('${safeMenu}'))">🛵 배달의민족</button>
+           <button type="button" class="deliv-btn coupang" onclick="openDeliveryApp('coupangeats', decodeURIComponent('${safeMenu}'))">🚀 쿠팡이츠</button>
+         </div>
             <div class="map-grid-2col">
               <button type="button" class="map-btn-2col kakao" onclick="openMapSearch('kakao', decodeURIComponent('${safeMenu}'))">🗺️ 카카오맵 찾기</button>
               <button type="button" class="map-btn-2col naver" onclick="openMapSearch('naver', decodeURIComponent('${safeMenu}'))">📍 네이버 지도 찾기</button>
@@ -1643,14 +1643,19 @@ document.querySelector('#share').addEventListener('click', async () => {
 let deliveryFallbackTimer = null;
 let deliveryCleanupFn = null;
 
-function openDeliveryApp(service) {
+async function openDeliveryApp(service, menuName = '') {
+  const cleanMenu = (menuName || '').trim();
+  const encodedMenu = encodeURIComponent(cleanMenu);
+
   const apps = {
     baemin: {
+      searchScheme: cleanMenu ? `baemin://search?keyword=${encodedMenu}` : 'baemin://',
       scheme: 'baemin://',
       webUrl: 'https://www.baemin.com',
       storeUrl: 'https://play.google.com/store/apps/details?id=com.sampleapp'
     },
     coupangeats: {
+      searchScheme: cleanMenu ? `coupangeats://search?keyword=${encodedMenu}` : 'coupangeats://',
       scheme: 'coupangeats://',
       webUrl: 'https://www.coupangeats.com',
       storeUrl: 'https://play.google.com/store/apps/details?id=com.coupang.mobile.eats'
@@ -1659,6 +1664,13 @@ function openDeliveryApp(service) {
 
   const target = apps[service];
   if (!target) return;
+
+  if (cleanMenu && navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(cleanMenu);
+      toast(`'${cleanMenu}' 메뉴명을 복사했어요. 배달 앱에서 바로 검색해 보세요!`);
+    } catch (e) {}
+  }
 
   const isAndroid = /Android/i.test(navigator.userAgent);
   const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -1693,15 +1705,22 @@ function openDeliveryApp(service) {
       window.addEventListener('pagehide', onAppSwitch);
       window.addEventListener('blur', onAppSwitch);
 
-      window.location.href = target.scheme;
+      window.location.href = target.searchScheme;
 
       deliveryFallbackTimer = setTimeout(() => {
-        const shouldFallback = !appOpened && document.visibilityState !== 'hidden';
-        cleanup();
-        if (shouldFallback) {
-          window.location.href = isAndroid ? target.storeUrl : target.webUrl;
+        if (!appOpened && document.visibilityState !== 'hidden') {
+          window.location.href = target.scheme;
+          deliveryFallbackTimer = setTimeout(() => {
+            const shouldFallback = !appOpened && document.visibilityState !== 'hidden';
+            cleanup();
+            if (shouldFallback) {
+              window.location.href = isAndroid ? target.storeUrl : target.webUrl;
+            }
+          }, 1200);
+        } else {
+          cleanup();
         }
-      }, 1500);
+      }, 700);
     } else {
       const opened = window.open(target.webUrl, '_blank', 'noopener,noreferrer');
       if (!opened) {
@@ -1712,7 +1731,6 @@ function openDeliveryApp(service) {
     toast('배달 앱 연결 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요.');
   }
 }
-
 let toastTimer = null;
 function toast(t) {
   const el = document.querySelector('#toast');
