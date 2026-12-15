@@ -1764,19 +1764,34 @@ function toast(t) {
     toastTimer = null;
   }, 2800);
 }
- function readMealAlarmState() {
+function pad2(n) {
+  return String(n).padStart(2, '0');
+}
+function readMealAlarmState() {
   if (window.MealAlarm && typeof window.MealAlarm.getAlarmState === 'function') {
     try {
       const parsed = JSON.parse(window.MealAlarm.getAlarmState());
       return {
         lunch: parsed.lunch !== false,
-        dinner: parsed.dinner !== false
+        dinner: parsed.dinner !== false,
+        lunchHour: Number.isInteger(parsed.lunchHour) ? parsed.lunchHour : 11,
+        lunchMinute: Number.isInteger(parsed.lunchMinute) ? parsed.lunchMinute : 30,
+        dinnerHour: Number.isInteger(parsed.dinnerHour) ? parsed.dinnerHour : 17,
+        dinnerMinute: Number.isInteger(parsed.dinnerMinute) ? parsed.dinnerMinute : 30
       };
     } catch (e) {}
   }
+  const savedLunchTime = localStorage.getItem('meal_alarm_lunch_time') || '11:30';
+  const savedDinnerTime = localStorage.getItem('meal_alarm_dinner_time') || '17:30';
+  const [lh, lm] = savedLunchTime.split(':').map(Number);
+  const [dh, dm] = savedDinnerTime.split(':').map(Number);
   return {
     lunch: localStorage.getItem('meal_alarm_lunch') !== 'false',
-    dinner: localStorage.getItem('meal_alarm_dinner') !== 'false'
+    dinner: localStorage.getItem('meal_alarm_dinner') !== 'false',
+    lunchHour: Number.isFinite(lh) ? lh : 11,
+    lunchMinute: Number.isFinite(lm) ? lm : 30,
+    dinnerHour: Number.isFinite(dh) ? dh : 17,
+    dinnerMinute: Number.isFinite(dm) ? dm : 30
   };
 }
 
@@ -1787,16 +1802,24 @@ function renderMealAlarmUI() {
   const dinnerBtn = document.getElementById('dinnerToggleBtn');
   const lunchText = document.getElementById('lunchAlarmStatusText');
   const dinnerText = document.getElementById('dinnerAlarmStatusText');
+  const lunchInput = document.getElementById('lunchTimeInput');
+  const dinnerInput = document.getElementById('dinnerTimeInput');
+
+  const lunchTimeStr = pad2(state.lunchHour) + ':' + pad2(state.lunchMinute);
+  const dinnerTimeStr = pad2(state.dinnerHour) + ':' + pad2(state.dinnerMinute);
+
+  if (lunchInput && document.activeElement !== lunchInput) lunchInput.value = lunchTimeStr;
+  if (dinnerInput && document.activeElement !== dinnerInput) dinnerInput.value = dinnerTimeStr;
 
   if (lunchBtn && lunchText) {
     lunchBtn.textContent = state.lunch ? 'ON' : 'OFF';
     lunchBtn.className = 'alarm-toggle ' + (state.lunch ? 'on' : 'off');
-    lunchText.textContent = state.lunch ? '알림 켜짐' : '알림 꺼짐';
+    lunchText.textContent = (state.lunch ? '알림 켜짐 · ' : '알림 꺼짐 · ') + lunchTimeStr;
   }
   if (dinnerBtn && dinnerText) {
     dinnerBtn.textContent = state.dinner ? 'ON' : 'OFF';
     dinnerBtn.className = 'alarm-toggle ' + (state.dinner ? 'on' : 'off');
-    dinnerText.textContent = state.dinner ? '알림 켜짐' : '알림 꺼짐';
+    dinnerText.textContent = (state.dinner ? '알림 켜짐 · ' : '알림 꺼짐 · ') + dinnerTimeStr;
   }
   if (btn) {
     if (state.lunch && state.dinner) {
@@ -1815,6 +1838,32 @@ function renderMealAlarmUI() {
   }
 }
 
+function saveMealAlarmTime(type) {
+  const input = document.getElementById(type === 'lunch' ? 'lunchTimeInput' : 'dinnerTimeInput');
+  if (!input || !input.value || !input.value.includes(':')) return;
+  const [h, m] = input.value.split(':').map(Number);
+  if (!Number.isFinite(h) || !Number.isFinite(m)) return;
+
+  const formatted = pad2(h) + ':' + pad2(m);
+  if (type === 'lunch') {
+    localStorage.setItem('meal_alarm_lunch_time', formatted);
+    if (window.MealAlarm && typeof window.MealAlarm.setLunchTime === 'function') {
+      window.MealAlarm.setLunchTime(h, m);
+    }
+  } else {
+    localStorage.setItem('meal_alarm_dinner_time', formatted);
+    if (window.MealAlarm && typeof window.MealAlarm.setDinnerTime === 'function') {
+      window.MealAlarm.setDinnerTime(h, m);
+    }
+  }
+
+  renderMealAlarmUI();
+  if (typeof toast === 'function') {
+    const label = type === 'lunch' ? '점심' : '저녁';
+    toast(label + ' 알림 시간을 ' + formatted + '로 설정했어요');
+  }
+}
+
 function toggleMealAlarm(type) {
   const current = readMealAlarmState();
   const nextValue = type === 'lunch' ? !current.lunch : !current.dinner;
@@ -1824,6 +1873,19 @@ function toggleMealAlarm(type) {
     if (window.MealAlarm && typeof window.MealAlarm.setLunchAlarm === 'function') {
       window.MealAlarm.setLunchAlarm(nextValue);
     }
+  } else {
+    localStorage.setItem('meal_alarm_dinner', String(nextValue));
+    if (window.MealAlarm && typeof window.MealAlarm.setDinnerAlarm === 'function') {
+      window.MealAlarm.setDinnerAlarm(nextValue);
+    }
+  }
+
+  renderMealAlarmUI();
+  if (typeof toast === 'function') {
+    const label = type === 'lunch' ? '점심' : '저녁';
+    toast(label + ' 알림을 ' + (nextValue ? '켰어요' : '껐어요'));
+  }
+}
   } else {
     localStorage.setItem('meal_alarm_dinner', String(nextValue));
     if (window.MealAlarm && typeof window.MealAlarm.setDinnerAlarm === 'function') {
@@ -1863,21 +1925,27 @@ renderMealAlarmUI();
     <h3 id="alarmModalTitle">식사 알림 시간 설정</h3>
     <p class="desc">원하는 시간대만 골라서 알림을 켜거나 끌 수 있어요.</p>
 
-    <div class="alarm-row">
-      <div>
-        <div class="alarm-row-title">점심 메뉴 알림 (11:30)</div>
-        <div class="alarm-row-sub" id="lunchAlarmStatusText">알림 켜짐</div>
-      </div>
-      <button type="button" id="lunchToggleBtn" class="alarm-toggle on" onclick="toggleMealAlarm('lunch')">ON</button>
-    </div>
+<div class="alarm-row" style="flex-wrap:wrap;gap:10px">
+  <div>
+    <div class="alarm-row-title">점심 메뉴 알림</div>
+    <div class="alarm-row-sub" id="lunchAlarmStatusText">알림 켜짐</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px">
+    <input type="time" id="lunchTimeInput" value="11:30" onchange="saveMealAlarmTime('lunch')" style="padding:6px 8px;border:1px solid #d1d5db;border-radius:8px;font-weight:700">
+    <button type="button" id="lunchToggleBtn" class="alarm-toggle on" onclick="toggleMealAlarm('lunch')">ON</button>
+  </div>
+</div>
 
-    <div class="alarm-row">
-      <div>
-        <div class="alarm-row-title">저녁 메뉴 알림 (17:30)</div>
-        <div class="alarm-row-sub" id="dinnerAlarmStatusText">알림 켜짐</div>
-      </div>
-      <button type="button" id="dinnerToggleBtn" class="alarm-toggle on" onclick="toggleMealAlarm('dinner')">ON</button>
-    </div>
+<div class="alarm-row" style="flex-wrap:wrap;gap:10px">
+  <div>
+    <div class="alarm-row-title">저녁 메뉴 알림</div>
+    <div class="alarm-row-sub" id="dinnerAlarmStatusText">알림 켜짐</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px">
+    <input type="time" id="dinnerTimeInput" value="17:30" onchange="saveMealAlarmTime('dinner')" style="padding:6px 8px;border:1px solid #d1d5db;border-radius:8px;font-weight:700">
+    <button type="button" id="dinnerToggleBtn" class="alarm-toggle on" onclick="toggleMealAlarm('dinner')">ON</button>
+  </div>
+</div>
 
     <button type="button" class="alarm-close-btn" onclick="closeAlarmModal()">닫기</button>
   </div>
