@@ -213,14 +213,33 @@ button{cursor:pointer}
   .top{margin-bottom:18px}
   .dish-art{flex:0 0 124px;width:124px;height:124px}
 }
+  .alarm-btn{border:1px solid var(--line);background:#fff;color:#222;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer}
+.alarm-btn.off{background:#f3f4f6;color:#6b7280}
+.alarm-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.42);display:none;align-items:center;justify-content:center;z-index:120;padding:16px}
+.alarm-modal-backdrop.open{display:flex}
+.alarm-modal{width:100%;max-width:360px;background:#fff;border-radius:16px;padding:18px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.alarm-modal h3{margin:0 0 6px;font-size:17px;font-weight:800}
+.alarm-modal p.desc{margin:0 0 14px;font-size:13px;color:var(--muted,#666);line-height:1.45}
+.alarm-row{display:flex;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--line,#e5e7eb);border-radius:12px;margin-bottom:10px}
+.alarm-row-title{font-size:14px;font-weight:800}
+.alarm-row-sub{font-size:12px;color:var(--muted,#666);margin-top:2px}
+.alarm-toggle{min-width:64px;padding:7px 12px;border-radius:999px;border:none;font-size:12px;font-weight:800;cursor:pointer}
+.alarm-toggle.on{background:#1b64da;color:#fff}
+.alarm-toggle.off{background:#e5e7eb;color:#374151}
+.alarm-close-btn{width:100%;margin-top:4px;padding:10px;border-radius:10px;border:1px solid var(--line,#e5e7eb);background:#f9fafb;font-size:13px;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <header class="top">
-    <div class="brand">🍚 한 끼 고민 끝</div>
-    <div class="clock" id="clock"></div>
-  </header>
+<header class="top">
+      <div class="brand">🍱 한 끼 고민 끝</div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <div class="clock" id="clock"></div>
+        <button type="button" id="alarmSettingBtn" class="alarm-btn" onclick="openAlarmModal()">
+          🔔 식사 알림 설정
+        </button>
+      </div>
+    </header>
   <section class="hero">
     <div class="eyebrow">오늘의 식탁을 골라드릴게요</div>
     <h1>오늘은 뭐 먹을까?</h1>
@@ -1745,6 +1764,123 @@ function toast(t) {
     toastTimer = null;
   }, 2800);
 }
+ function readMealAlarmState() {
+  if (window.MealAlarm && typeof window.MealAlarm.getAlarmState === 'function') {
+    try {
+      const parsed = JSON.parse(window.MealAlarm.getAlarmState());
+      return {
+        lunch: parsed.lunch !== false,
+        dinner: parsed.dinner !== false
+      };
+    } catch (e) {}
+  }
+  return {
+    lunch: localStorage.getItem('meal_alarm_lunch') !== 'false',
+    dinner: localStorage.getItem('meal_alarm_dinner') !== 'false'
+  };
+}
+
+function renderMealAlarmUI() {
+  const state = readMealAlarmState();
+  const btn = document.getElementById('alarmSettingBtn');
+  const lunchBtn = document.getElementById('lunchToggleBtn');
+  const dinnerBtn = document.getElementById('dinnerToggleBtn');
+  const lunchText = document.getElementById('lunchAlarmStatusText');
+  const dinnerText = document.getElementById('dinnerAlarmStatusText');
+
+  if (lunchBtn && lunchText) {
+    lunchBtn.textContent = state.lunch ? 'ON' : 'OFF';
+    lunchBtn.className = 'alarm-toggle ' + (state.lunch ? 'on' : 'off');
+    lunchText.textContent = state.lunch ? '알림 켜짐' : '알림 꺼짐';
+  }
+  if (dinnerBtn && dinnerText) {
+    dinnerBtn.textContent = state.dinner ? 'ON' : 'OFF';
+    dinnerBtn.className = 'alarm-toggle ' + (state.dinner ? 'on' : 'off');
+    dinnerText.textContent = state.dinner ? '알림 켜짐' : '알림 꺼짐';
+  }
+  if (btn) {
+    if (state.lunch && state.dinner) {
+      btn.textContent = '🔔 점심·저녁 알림';
+      btn.className = 'alarm-btn';
+    } else if (state.lunch && !state.dinner) {
+      btn.textContent = '🔔 점심 알림만';
+      btn.className = 'alarm-btn';
+    } else if (!state.lunch && state.dinner) {
+      btn.textContent = '🔔 저녁 알림만';
+      btn.className = 'alarm-btn';
+    } else {
+      btn.textContent = '🔕 알림 꺼짐';
+      btn.className = 'alarm-btn off';
+    }
+  }
+}
+
+function toggleMealAlarm(type) {
+  const current = readMealAlarmState();
+  const nextValue = type === 'lunch' ? !current.lunch : !current.dinner;
+
+  if (type === 'lunch') {
+    localStorage.setItem('meal_alarm_lunch', String(nextValue));
+    if (window.MealAlarm && typeof window.MealAlarm.setLunchAlarm === 'function') {
+      window.MealAlarm.setLunchAlarm(nextValue);
+    }
+  } else {
+    localStorage.setItem('meal_alarm_dinner', String(nextValue));
+    if (window.MealAlarm && typeof window.MealAlarm.setDinnerAlarm === 'function') {
+      window.MealAlarm.setDinnerAlarm(nextValue);
+    }
+  }
+
+  renderMealAlarmUI();
+  if (typeof toast === 'function') {
+    const label = type === 'lunch' ? '점심(11:30)' : '저녁(17:30)';
+    toast(label + ' 알림을 ' + (nextValue ? '켰어요' : '껐어요'));
+  }
+}
+
+function openAlarmModal() {
+  renderMealAlarmUI();
+  const el = document.getElementById('alarmModalBackdrop');
+  if (el) el.classList.add('open');
+}
+
+function closeAlarmModal() {
+  const el = document.getElementById('alarmModalBackdrop');
+  if (el) el.classList.remove('open');
+}
+
+function handleAlarmBackdropClick(event) {
+  if (event.target && event.target.id === 'alarmModalBackdrop') {
+    closeAlarmModal();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', renderMealAlarmUI);
+renderMealAlarmUI(); 
 </script>
+ <div id="alarmModalBackdrop" class="alarm-modal-backdrop" onclick="handleAlarmBackdropClick(event)">
+  <div class="alarm-modal" role="dialog" aria-modal="true" aria-labelledby="alarmModalTitle">
+    <h3 id="alarmModalTitle">식사 알림 시간 설정</h3>
+    <p class="desc">원하는 시간대만 골라서 알림을 켜거나 끌 수 있어요.</p>
+
+    <div class="alarm-row">
+      <div>
+        <div class="alarm-row-title">점심 메뉴 알림 (11:30)</div>
+        <div class="alarm-row-sub" id="lunchAlarmStatusText">알림 켜짐</div>
+      </div>
+      <button type="button" id="lunchToggleBtn" class="alarm-toggle on" onclick="toggleMealAlarm('lunch')">ON</button>
+    </div>
+
+    <div class="alarm-row">
+      <div>
+        <div class="alarm-row-title">저녁 메뉴 알림 (17:30)</div>
+        <div class="alarm-row-sub" id="dinnerAlarmStatusText">알림 켜짐</div>
+      </div>
+      <button type="button" id="dinnerToggleBtn" class="alarm-toggle on" onclick="toggleMealAlarm('dinner')">ON</button>
+    </div>
+
+    <button type="button" class="alarm-close-btn" onclick="closeAlarmModal()">닫기</button>
+  </div>
+</div> 
 </body>
 </html>
