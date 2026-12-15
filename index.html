@@ -1886,19 +1886,7 @@ function toggleMealAlarm(type) {
     toast(label + ' 알림을 ' + (nextValue ? '켰어요' : '껐어요'));
   }
 }
-  } else {
-    localStorage.setItem('meal_alarm_dinner', String(nextValue));
-    if (window.MealAlarm && typeof window.MealAlarm.setDinnerAlarm === 'function') {
-      window.MealAlarm.setDinnerAlarm(nextValue);
-    }
-  }
 
-  renderMealAlarmUI();
-  if (typeof toast === 'function') {
-    const label = type === 'lunch' ? '점심(11:30)' : '저녁(17:30)';
-    toast(label + ' 알림을 ' + (nextValue ? '켰어요' : '껐어요'));
-  }
-}
 
 function openAlarmModal() {
   renderMealAlarmUI();
