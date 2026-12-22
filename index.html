@@ -1371,7 +1371,7 @@ function recommend() {
       return '🍚 점심 밥·찌개';
     }
     if (isDinner && RE_BANJU.test(dish.name)) {
-      return '🍶 반주·술안주 궁합';
+      return '🍚 든든한 저녁 메뉴';
     }
     return STYLE_LABEL[detectStyle(dish.name)];
   }
@@ -1380,7 +1380,7 @@ function recommend() {
     ? `🍽️ 점심은 <strong>밥·찌개 60%(3종) + 면·간편식 40%(2종)</strong> 비율로 구성했어요. 소울푸드·파스타·버거/토스트는 <strong>2주(14일)</strong>, 일반 메뉴는 <strong>4일</strong> 동안 중복 추천되지 않아요.`
     : `🍽️ 점심은 현재 후보 구성에 맞춰 <strong>밥·찌개 ${lunchRicePct}%(${actualLunchRice}종) + 면·간편식 ${lunchLightPct}%(${actualLunchLight}종)</strong> 비율로 구성했어요. 소울푸드·파스타·버거/토스트는 <strong>2주(14일)</strong>, 일반 메뉴는 <strong>4일</strong> 동안 중복 추천되지 않아요.`;
 
-  const dinnerTipText = `🍶 저녁은 <strong>반주와 어울리는 메뉴 ${actualDinnerBanju}종 + 든든한 식사 메뉴 ${actualDinnerNormal}종</strong>으로 총 ${picks.length}가지를 추천했어요. 추천된 메뉴는 <strong>4일</strong> 동안 다시 나오지 않아요.`;
+  const dinnerTipText = `🍽️ 저녁은 <strong>저녁에 어울리는 일품 메뉴 ${actualDinnerBanju}종 + 든든한 식사 메뉴 ${actualDinnerNormal}종</strong>으로 총 ${picks.length}가지를 추천했어요. 추천된 메뉴는 <strong>4일</strong> 동안 다시 나오지 않아요.`;
 
   const dailyQuote = generateMealQuote(meal);
   const result = document.querySelector('#result');
@@ -1436,7 +1436,7 @@ function recommend() {
             </ol>
           </article>
           <article class="subcard">
-            <h3>${isBanju ? '🥂 반주 곁들임 · 후식 추천' : `🍊 ${season} 제철 후식 추천`}</h3>
+            <h3>${isBanju ? '🍽️ 저녁 곁들임 · 후식 추천' : `🍊 ${season} 제철 후식 추천`}</h3>
             <div class="dessert-list">
               <div class="dessert-item">
                 <span class="dessert-tag">${season} 제철 과일</span>
@@ -1447,7 +1447,7 @@ function recommend() {
                 <div class="dessert-name">${pair.drink}</div>
               </div>
             </div>
-            <p class="dessert-note">${isBanju ? '반주와 함께 즐기기 좋은 저녁 메뉴예요. 식후에는 제철 과일과 따뜻한 차로 속을 편안하게 마무리해 보세요.' : pair.reason}</p>
+            <p class="dessert-note">${isBanju ? '저녁 한 끼로 든든하게 즐기기 좋은 메뉴예요. 식후에는 제철 과일과 따뜻한 차로 속을 편안하게 마무리해 보세요.' : pair.reason}</p>
           </article>
         </div>
       </section>`;
